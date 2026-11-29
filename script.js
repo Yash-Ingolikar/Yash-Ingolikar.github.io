@@ -291,4 +291,64 @@
     div.append(h, p);
     groupWrap.appendChild(div);
   });
+  /* ---------------- Background music ----------------
+     Browsers block sound until the visitor interacts, so the track starts on the
+     first click, tap or key press anywhere (unless they turned it off earlier). */
+  const music = document.getElementById("bg-music");
+  const soundBtn = document.getElementById("sound-toggle");
+  const soundLabel = soundBtn.querySelector(".sound-label");
+  const TARGET_VOL = 0.35;
+  let prefOff = false;
+  try { prefOff = localStorage.getItem("yi-music") === "off"; } catch (e) {}
+  let fadeTimer;
+
+  function setUi(on) {
+    soundBtn.setAttribute("aria-pressed", String(on));
+    soundBtn.setAttribute("aria-label", on ? "Turn music off" : "Turn music on");
+    soundLabel.textContent = on ? "Music on" : "Music off";
+  }
+  function fadeTo(vol, done) {
+    clearInterval(fadeTimer);
+    fadeTimer = setInterval(() => {
+      const next = music.volume + (vol > music.volume ? 0.02 : -0.03);
+      if ((vol > music.volume && next >= vol) || (vol <= music.volume && next <= vol)) {
+        music.volume = Math.max(0, Math.min(1, vol)); clearInterval(fadeTimer); if (done) done();
+      } else music.volume = Math.max(0, Math.min(1, next));
+    }, 60);
+  }
+  function startMusic() {
+    music.volume = 0;
+    return music.play().then(() => { setUi(true); fadeTo(TARGET_VOL); soundBtn.classList.remove("hint"); })
+      .catch(() => setUi(false));
+  }
+  function stopMusic() { setUi(false); fadeTo(0, () => music.pause()); }
+
+  soundBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    firstGesture.done = true;
+    if (music.paused || soundBtn.getAttribute("aria-pressed") === "false") {
+      prefOff = false; try { localStorage.setItem("yi-music", "on"); } catch (err) {}
+      startMusic();
+    } else {
+      prefOff = true; try { localStorage.setItem("yi-music", "off"); } catch (err) {}
+      stopMusic();
+    }
+  });
+
+  const firstGesture = { done: false };
+  function onFirstGesture(e) {
+    if (firstGesture.done || (e && soundBtn.contains(e.target))) return; // the button handles itself
+    firstGesture.done = true;
+    ["pointerdown", "keydown", "touchend"].forEach((ev) => window.removeEventListener(ev, onFirstGesture));
+    if (!prefOff) startMusic();
+  }
+  ["pointerdown", "keydown", "touchend"].forEach((ev) => window.addEventListener(ev, onFirstGesture, { passive: true }));
+  if (!prefOff) soundBtn.classList.add("hint");
+
+  // Pause while the tab is hidden, pick up again when the visitor comes back
+  let wasPlaying = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { wasPlaying = !music.paused; music.pause(); }
+    else if (wasPlaying) music.play().catch(() => setUi(false));
+  });
 })();

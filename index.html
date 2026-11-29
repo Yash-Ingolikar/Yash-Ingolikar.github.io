@@ -36,9 +36,9 @@
     <!-- ============ LAUNCH (hero) ============ -->
     <section class="hero" id="launch">
       <div class="hero-copy">
-        <p class="hero-where">Java, Cloud Fullstack engineer at IBM, Bangalore</p>
+        <p class="hero-where">Java and cloud full-stack engineer at IBM, Bangalore</p>
         <h1 class="hero-name"><span>Yash</span><span>Ingolikar</span></h1>
-        <p class="hero-pitch">I build the backend systems that have to stay up: API's, Workflows, Maintanble Repo's, Automation, Database Optimisation, Monitoring, Scaling of application</p>
+        <p class="hero-pitch">I build the backend systems that have to stay up: APIs, workflows, maintainable repos, automation, database optimisation, monitoring and scaling. If you've never heard of my servers, I'm doing my job.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="assets/yash-ingolikar-resume.pdf" download>Download resume</a>
           <a class="btn" href="https://github.com/Yash-Ingolikar" target="_blank" rel="noopener">GitHub</a>
@@ -65,14 +65,14 @@
     <!-- ============ MISSION BRIEF (about) ============ -->
     <section class="section brief" id="brief" aria-labelledby="brief-title">
       <div class="section-head">
-        <h2 id="brief-title"><Wbr>Work</Wbr> brief</h2>
+        <h2 id="brief-title">Work brief</h2>
         <p class="section-sub">About me</p>
       </div>
       <div class="brief-grid">
         <div class="brief-text">
-          <p class="lead">Two years in, I've worked on the parts of large systems that nobody notices until they break: migrations, validations, retries, and the 2 a.m. production call.</p>
-          <p>Today I design multithreaded Spring Boot APIs for IKEA's order finance platform at IBM. Before that I kept login and fund transfers running on SBI's YONO app through API and database migrations. I care about clean low-level design, predictable releases, and systems that recoverable.</p>
-          <p>I'm looking for Java developer and backend engineer roles where scale, security and performance are the job, not an afterthought.</p>
+          <p class="lead">Two years in, I've worked on the parts of large systems that nobody notices until they break: migrations, validations, retries, and the 2 a.m. production call that always begins with "quick question".</p>
+          <p>Today I design multithreaded Spring Boot APIs for IKEA's order finance platform at IBM. Before that I kept login and fund transfers running on SBI's YONO app through API and database migrations. I care about clean low-level design, predictable releases, and systems that recover on their own, ideally before anyone raises a ticket.</p>
+          <p>I'm looking for Java developer and backend engineer roles where scale, security and performance are the job, not an afterthought. Bonus points if the coffee machine has better uptime than production.</p>
         </div>
         <dl class="readout">
           <div><dt>Records processed daily</dt><dd>1M+</dd></div>
@@ -87,7 +87,7 @@
     <section class="section flight" id="flight-path" aria-labelledby="flight-title">
       <div class="section-head">
         <h2 id="flight-title">Work till now</h2>
-        <p class="section-sub">Experience</p>
+        <p class="section-sub">Experience, newest first, like any good log file</p>
       </div>
       <div class="flight-track">
         <div class="rail" aria-hidden="true"><span class="rail-fill"></span><span class="rail-sat"></span></div>
@@ -133,7 +133,7 @@
     <section class="section payloads" id="payloads" aria-labelledby="payloads-title">
       <div class="section-head">
         <h2 id="payloads-title">Hobby Work</h2>
-        <p class="section-sub">Projects</p>
+        <p class="section-sub">Side projects, because one production system a day wasn't enough</p>
       </div>
       <div class="payload-grid">
         <article class="payload">
@@ -159,7 +159,7 @@
     <section class="section systems" id="systems" aria-labelledby="systems-title">
       <div class="section-head">
         <h2 id="systems-title">Applied Tech stack</h2>
-        <p class="section-sub">Skills. Point at a star to see what it connects to.</p>
+        <p class="section-sub">Skills. Point at a star to see what it connects to. Yes, everything orbits Java.</p>
       </div>
       <div class="constellation-wrap">
         <svg class="constellation" id="constellation" viewBox="0 0 1000 640" role="img" aria-label="Constellation map of Yash's skills, centred on Java"></svg>
@@ -219,7 +219,7 @@
     <!-- ============ OPEN CHANNEL (contact) ============ -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title" class="contact-title">Let's build something that stays up.</h2>
-      <p class="contact-text">I'm open to Java developer and backend engineer roles. The fastest way to reach me is email.</p>
+      <p class="contact-text">I'm open to Java developer and backend engineer roles. Email is the fastest way to reach me. I reply faster than a cold-started Lambda.</p>
       <a class="contact-email" href="mailto:ingolikary@gmail.com">ingolikary@gmail.com</a>
       <ul class="contact-links">
         <li><a href="https://www.linkedin.com/in/yash-ingolikar-6b6374207/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -230,9 +230,16 @@
   </main>
 
   <footer class="footer">
-    <p>Yash Ingolikar, Bangalore. Designed and built in 2026.</p>
+    <p>Yash Ingolikar, Bangalore. Built in 2026 with zero backend, a first for me.</p>
     <a href="#launch">Back to top</a>
   </footer>
+
+  <!-- Background music: loops, starts on the visitor's first click, tap or key press (browsers block sound before that) -->
+  <audio id="bg-music" src="assets/audio/the-egg-soundtrack.mp3" loop preload="none"></audio>
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn music on">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound-label">Music off</span>
+  </button>
 
   <!-- GSAP 3.12.5 (bundled locally so the page works offline) for the hero entrance and the scroll-linked flight path -->
   <script src="assets/vendor/gsap.min.js"></script>

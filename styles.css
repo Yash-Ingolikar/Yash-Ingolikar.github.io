@@ -374,6 +374,28 @@ main, .footer, .nav { position: relative; z-index: 1; }
   .hero-actions .btn-primary { flex-basis: 100%; }
 }
 
+/* ---------------- Music toggle ---------------- */
+.sound-toggle {
+  position: fixed; right: max(16px, 2vw); bottom: max(16px, 2vw); z-index: 60;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 16px 10px 14px; border-radius: 999px; cursor: pointer;
+  font: 500 .9rem var(--body); color: var(--star);
+  background: rgba(12, 20, 50, .82); border: 1px solid var(--line);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: border-color .2s, background .2s;
+}
+.sound-toggle:hover { border-color: rgba(124, 216, 255, .55); }
+.sound-toggle[aria-pressed="true"] { border-color: rgba(255, 181, 71, .5); }
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.eq i { display: block; width: 3px; height: 4px; border-radius: 2px; background: var(--dust); }
+.sound-toggle[aria-pressed="true"] .eq i { background: var(--flame); animation: eq 1.1s ease-in-out infinite; }
+.sound-toggle[aria-pressed="true"] .eq i:nth-child(2) { animation-delay: -.4s; }
+.sound-toggle[aria-pressed="true"] .eq i:nth-child(3) { animation-delay: -.7s; }
+.sound-toggle[aria-pressed="true"] .eq i:nth-child(4) { animation-delay: -.2s; }
+@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+.sound-toggle.hint { animation: hint 2.4s ease-in-out 3; }
+@keyframes hint { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 181, 71, 0); } 50% { box-shadow: 0 0 0 8px rgba(255, 181, 71, .18); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
