@@ -291,6 +291,58 @@
     div.append(h, p);
     groupWrap.appendChild(div);
   });
+  /* ---------------- Tech ticker: duplicate the run so the loop is seamless ---------------- */
+  const tickerTrack = document.querySelector(".ticker-track");
+  if (tickerTrack) tickerTrack.innerHTML += tickerTrack.innerHTML;
+
+  /* ---------------- Readout counters count up when they scroll into view ---------------- */
+  const counters = document.querySelectorAll("[data-count]");
+  const countUp = (el) => {
+    const end = Number(el.dataset.count), suffix = el.dataset.suffix || "";
+    if (reduceMotion) { el.textContent = end + suffix; return; }
+    const start = performance.now(), dur = 1400;
+    const step = (now) => {
+      const k = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(end * eased) + suffix;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { countUp(en.target); countObs.unobserve(en.target); } });
+  }, { threshold: 0.6 });
+  counters.forEach((el) => countObs.observe(el));
+
+  /* ---------------- Project cards tilt toward the pointer ---------------- */
+  if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".payload").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--ry", ((px - 0.5) * 8).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - py) * 8).toFixed(2) + "deg");
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  /* ---------------- Hero ghost word drifts slower than the page ---------------- */
+  if (hasGsap && window.ScrollTrigger && !reduceMotion) {
+    gsap.to(".hero-ghost", {
+      yPercent: -40, ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+    });
+    gsap.from(".footer-giant", {
+      yPercent: 35, opacity: 0, ease: "power2.out",
+      scrollTrigger: { trigger: ".footer", start: "top 95%", end: "bottom bottom", scrub: 0.6 }
+    });
+  }
+
   /* ---------------- Background music ----------------
      Browsers block sound until the visitor interacts, so the track starts on the
      first click, tap or key press anywhere (unless they turned it off earlier). */

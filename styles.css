@@ -374,6 +374,137 @@ main, .footer, .nav { position: relative; z-index: 1; }
   .hero-actions .btn-primary { flex-basis: 100%; }
 }
 
+/* =========================================================
+   Decorative layer: ghost word, space tags, ticker, counters,
+   card tilt, astronaut and the giant footer
+   ========================================================= */
+
+/* Giant outlined word drifting behind the hero */
+.hero-ghost {
+  position: absolute; left: 50%; top: 52%; z-index: 0;
+  transform: translate(-50%, -50%);
+  font-family: var(--display); font-weight: 900; line-height: .8;
+  font-size: clamp(3rem, 12.5vw, 11rem); letter-spacing: -0.04em; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1px rgba(124, 216, 255, .14);
+  background: linear-gradient(180deg, rgba(124, 216, 255, .09), transparent 75%);
+  -webkit-background-clip: text; background-clip: text;
+  pointer-events: none; user-select: none;
+}
+.hero-copy, .hero-visual { position: relative; z-index: 1; }
+
+/* Floating crew tags with little cursors */
+.tags { position: absolute; inset: 0; pointer-events: none; }
+.tag {
+  --c: var(--ion);
+  position: absolute; left: var(--x); top: var(--y);
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 600 .74rem var(--body); letter-spacing: .01em; color: var(--space);
+  padding: 3px 9px 3px 6px; border-radius: 6px 6px 6px 2px;
+  background: var(--c); box-shadow: 0 6px 18px -6px var(--c);
+  animation: drift 7s ease-in-out infinite; animation-delay: var(--d);
+  white-space: nowrap;
+}
+.tag svg { width: 14px; height: 14px; fill: var(--space); color: var(--space); }
+.t-amber { --c: var(--flame); }
+.t-ion { --c: var(--ion); }
+.t-violet { --c: #B8A2FF; }
+.t-mint { --c: #7FF0C3; }
+.t-rose { --c: #FF9CB8; }
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+  33% { transform: translate(10px, -12px) rotate(1deg); }
+  66% { transform: translate(-8px, 6px) rotate(-1deg); }
+}
+
+/* Tech ticker */
+.ticker {
+  position: relative; overflow: hidden; padding: 18px 0;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(124, 216, 255, .05), rgba(255, 181, 71, .05));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.ticker-track { display: flex; width: max-content; animation: ticker 38s linear infinite; }
+.ticker span {
+  font-family: var(--display); font-weight: 600; font-size: clamp(1rem, 2.2vw, 1.5rem);
+  color: var(--dust); padding: 0 28px; display: inline-flex; align-items: center; gap: 56px;
+  white-space: nowrap;
+}
+.ticker span::after { content: "✦"; color: var(--flame); font-size: .7em; margin-right: -28px; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* Project cards tilt toward the pointer and glow where it is */
+.payload {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .25s ease-out, border-color .25s;
+  overflow: hidden;
+}
+.payload::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 181, 71, .12), transparent 60%);
+}
+.payload:hover { border-color: rgba(255, 181, 71, .35); }
+.payload:hover::after { opacity: 1; }
+.payload > * { position: relative; z-index: 1; }
+
+/* Tethered astronaut near the contact call */
+.contact { position: relative; }
+.astronaut {
+  position: absolute; right: clamp(0px, 4vw, 60px); top: -24px; width: clamp(90px, 12vw, 160px);
+  overflow: visible; pointer-events: none;
+}
+.astro-body { animation: float 9s ease-in-out infinite; transform-origin: 104px 100px; }
+.astronaut .suit { fill: #E6ECFF; }
+.astronaut .pack { fill: #9AA4C6; }
+.astronaut .visor { fill: #10183C; stroke: var(--flame); stroke-width: 2; }
+.astronaut .glint { fill: none; stroke: var(--ion); stroke-width: 2; stroke-linecap: round; }
+.astronaut .panel { fill: var(--flame); }
+.astronaut .tether { fill: none; stroke: var(--ion); stroke-width: 1.5; stroke-dasharray: 3 6; opacity: .6; }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+  50% { transform: translate(-8px, -14px) rotate(6deg); }
+}
+
+/* Footer as the main character */
+.footer {
+  display: block; max-width: none; padding: 0; border-top: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.footer-top {
+  position: relative; z-index: 1;
+  max-width: var(--max); margin: 0 auto; padding: 40px var(--gutter) 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.footer-sign { font-family: var(--display); font-weight: 600; font-size: var(--s2); color: var(--star); }
+.footer-links { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; flex-wrap: wrap; }
+.footer-links a { color: var(--dust); text-decoration: none; }
+.footer-links a:hover { color: var(--flame); }
+.footer-giant {
+  position: relative; z-index: 1; text-align: center; margin: 20px 0 0;
+  font-family: var(--display); font-weight: 900; line-height: .78; letter-spacing: -0.06em;
+  font-size: clamp(5rem, 24vw, 22rem);
+  background: linear-gradient(180deg, var(--star) 10%, rgba(124, 216, 255, .5) 55%, transparent 92%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  user-select: none; padding-bottom: 28px;
+}
+.footer-horizon {
+  position: absolute; left: 50%; bottom: -120vw; width: 160vw; aspect-ratio: 1; transform: translateX(-50%);
+  border-radius: 50%; z-index: 0;
+  background: radial-gradient(circle at 50% 50%, #0b1438 0%, var(--space) 72%);
+  box-shadow: 0 -2px 0 rgba(255, 181, 71, .55), 0 -30px 90px rgba(255, 181, 71, .18), 0 -90px 180px rgba(124, 216, 255, .12);
+}
+
+@media (max-width: 960px) {
+  .tag { font-size: .66rem; }
+  .astronaut { opacity: .6; top: -40px; }
+}
+@media (max-width: 760px) {
+  .hero-ghost { display: none; }
+  .tags .tag:nth-child(n+4) { display: none; }
+  .footer-top { flex-direction: column; align-items: flex-start; }
+}
+
 /* ---------------- Music toggle ---------------- */
 .sound-toggle {
   position: fixed; right: max(16px, 2vw); bottom: max(16px, 2vw); z-index: 60;
