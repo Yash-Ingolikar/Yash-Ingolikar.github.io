@@ -343,47 +343,6 @@
     });
   }
 
-  /* ---------------- Mission HUD: objective per section, mission clock, progress ---------------- */
-  const hud = document.getElementById("hud");
-  const objectives = {
-    launch: "Make contact with the crew",
-    brief: "Read the work brief",
-    "flight-path": "Trace the flight path",
-    payloads: "Inspect the payloads",
-    systems: "Bring systems online",
-    credentials: "Verify credentials",
-    contact: "Open a channel"
-  };
-  const sectorIds = Object.keys(objectives);
-  const hudObj = document.getElementById("hud-objective");
-  const hudSector = document.getElementById("hud-sector");
-  const hudClock = document.getElementById("hud-clock");
-  const hudBar = document.getElementById("hud-bar");
-  const pad = (n) => String(n).padStart(2, "0");
-  const setObjective = (id) => {
-    const i = sectorIds.indexOf(id);
-    if (i < 0 || hudObj.textContent === objectives[id]) return;
-    hudObj.textContent = objectives[id];
-    hudSector.textContent = pad(i + 1) + "/" + pad(sectorIds.length);
-    if (hasGsap && !reduceMotion) gsap.fromTo(hudObj, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.4 });
-  };
-  const hudSpy = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) setObjective(en.target.id); });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  sectorIds.forEach((id) => { const el = document.getElementById(id); if (el) hudSpy.observe(el); });
-  const missionStart = Date.now();
-  setInterval(() => {
-    const t = Math.floor((Date.now() - missionStart) / 1000);
-    hudClock.textContent = pad(Math.floor(t / 3600)) + ":" + pad(Math.floor(t / 60) % 60) + ":" + pad(t % 60);
-  }, 1000);
-  const onHudScroll = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    hudBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0).toFixed(1) + "%";
-    hud.classList.toggle("show", window.scrollY > window.innerHeight * 0.5);
-  };
-  window.addEventListener("scroll", onHudScroll, { passive: true });
-  onHudScroll();
-
   /* ---------------- Background music ----------------
      Browsers block sound until the visitor interacts, so the track starts on the
      first click, tap or key press anywhere (unless they turned it off earlier). */
